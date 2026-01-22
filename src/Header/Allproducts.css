@@ -1,0 +1,93 @@
+#root {
+  background: linear-gradient(90deg, #0f0f0f);
+}
+.cards img {
+  width: 200px;
+  padding-top: 8px;
+  box-sizing: border-box;
+  border: 2px;
+  
+
+}
+.cards{
+  width: 100%;
+}
+.allproducts h2 {
+  color: #fff;
+  text-align: center;
+  padding-top: 100px;
+  padding-left: 40px;
+}
+.allproducts-btn .btns {
+  background-color: #0f0f0f;
+  color: #fff;
+  margin: 0 70px;
+  height: 50px;
+  text-align: center;
+  display: inline-block;
+  margin-right: 75px;
+  margin-top: 40px;
+  width: 90px;
+  font-size: 13px;
+  border: none;
+  margin-bottom: 40px;
+}
+.allproducts-btn button:hover {
+  background-color: hwb(0 8% 3%);
+}
+.products-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  max-width: 3200px;
+  padding: 30px 60px;
+  align-items: center;
+  
+}
+.product-card{
+    border: 1px solid gray;
+    height: 420px;
+    padding-left: 30px;
+    width: 250px;
+}
+.stars{
+    color: red;
+    padding-top: 20px;
+}
+.line{
+    height: 1px;
+    background:gray;
+    margin: 10px 0;
+    width:90%;
+    margin-right: 10px;
+        
+}
+.btn-product{
+    background-color: red;
+    color: #fff;
+    border: none;
+    width: 190px;
+}
+ .cards h5{
+    color: #fff;
+}
+ .cards h6{
+    color: gray;
+    font-size: 11px;
+    
+}
+.finalPrice{
+    display: flex;
+    gap:10px;
+    
+}
+.finalPrice .final{
+    color: #fff;
+    padding-top: 10px;
+}
+.finalPrice .original{
+    text-decoration: line-through;
+    font-size: 19px;
+    color: gray;
+     padding-top: 10px;
+}

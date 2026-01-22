@@ -1,0 +1,167 @@
+.cart-page {
+  display: flex;
+  gap: 30px;
+  padding: 40px 80px;
+  background: #0f0f0f;
+  color: white;
+}
+
+/* LEFT */
+.cart-left {
+  flex: 2;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #141414;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+}
+
+.cart-item img {
+  width: 120px;
+  object-fit: contain;
+}
+
+.cart-info h4 {
+  margin-bottom: 10px;
+}
+
+.cart-price {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.cart-price .final {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.cart-price .original {
+  text-decoration: line-through;
+  color: gray;
+}
+
+.quantity-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.quantity-box button {
+  background: #222;
+  color: white;
+  border: none;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+}
+
+/* Disabled increment button */
+.disabled-btn {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Disable icon at max limit */
+.disable-icon {
+  width: 18px;
+  height: 18px;
+  margin-top: -25px;
+  padding-left: 25px;
+}
+
+/* DELETE ICON + TOOLTIP */
+.delete-wrapper {
+  position: relative;
+  margin-left: auto;
+}
+
+.delete-icon {
+  cursor: pointer;
+  color: #777;
+  font-size: 18px;
+}
+
+.delete-wrapper:hover .delete-icon {
+  color: red;
+}
+
+/* Tooltip */
+.delete-tooltip {
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: black;
+  color: white;
+  padding: 5px 8px;
+  font-size: 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+/* Show tooltip on hover */
+.delete-wrapper:hover .delete-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* RIGHT */
+.cart-right {
+  flex: 1;
+  background: #141414;
+  padding: 25px;
+  border-radius: 12px;
+  height: fit-content;
+}
+
+.cart-right h3 {
+  margin-bottom: 20px;
+}
+
+.summary-row,
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.discount {
+  color: #2ecc71;
+}
+
+.free {
+  color: #2ecc71;
+}
+
+.total-row {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 12px;
+  background: red;
+  color: white;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.empty-cart {
+  text-align: center;
+  margin-top: 100px;
+  color: gray;
+}

@@ -1,0 +1,91 @@
+.first-slide{
+    height: 550px;
+    background: linear-gradient(90deg, #0f0f0f);
+    color:#fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 80px;
+}
+.slide-content{
+    max-width: 500px;
+    padding-left: 80px;
+}
+.slide-content .brand{
+    color:#aaa;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+.slide-content h1{
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+.price-list{
+    display: flex;
+    align-items: center;
+    gap:15px;
+    margin-bottom: 20px;
+}
+.price-list .price{
+    font-size: 22px;
+    font-weight: bold;
+    padding-top: 30px;
+}
+.price-list .final-price{
+    font-size: 16px;
+    color:#777;
+    text-decoration: line-through;
+    padding-top: 20px;
+}
+.click-btn{
+    background: red;
+    color:white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+.images img{
+    height: 500px;
+    width:500px;
+    position: relative;
+    right: 50px;
+    padding-top: 50px;
+}
+
+.Featured-Products{
+    background: linear-gradient(90deg, #0f0f0f 50% #111);
+    color:white;
+    height: 300px;
+    text-align: center;
+    padding-top: 150px;
+}
+.img img{
+    width:200px;
+    height: 200px;
+
+    
+}
+.name{
+    color: #aaa;
+    text-align: center;
+    font-size: 18px;
+    padding-right: 80px;
+}
+.price{
+    color: #aaa;
+    padding-top: 20px;
+    padding-left: 10px;
+    gap:20px
+}
+.price .f-price{
+    font-size: 20px;
+}
+.price .o-price{
+    text-decoration: line-through;
+    padding-left: 10px;
+    font-size: 16px;
+}
+   

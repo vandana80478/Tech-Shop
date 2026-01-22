@@ -1,0 +1,113 @@
+/* Container to center the box on the screen */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #000; /* Deep black background */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* The central Login Card */
+.login-box {
+  background-color: #1a1a1a;
+  padding: 40px;
+  width: 380px;
+  position: relative;
+  color: white;
+  border-radius: 4px;
+}
+
+.close-icon {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.login-header h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.login-header p {
+  font-size: 13px;
+  margin: 8px 0 25px 0;
+  color: #bbb;
+}
+
+.login-header a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Input Styles */
+.form-input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  background: transparent;
+  border: 1px solid #444;
+  border-radius: 3px;
+  color: #fff;
+  box-sizing: border-box;
+}
+
+/* Main Login Button (Red/Orange) */
+.btn-main-login {
+  width: 100%;
+  padding: 12px;
+  background-color: #ff4c30; 
+  border: none;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+/* Divider Line */
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 20px 0;
+  color: #888;
+  font-size: 12px;
+}
+
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #444;
+}
+
+.divider span {
+  padding: 0 10px;
+}
+
+/* Social Buttons Grid */
+.social-login-row {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-social {
+  flex: 1;
+  padding: 10px 0;
+  border: none;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.fb { background-color: #1877F2; } 
+.gg { background-color: #e14313; } 
+.tw { background-color: #1c7d75; }

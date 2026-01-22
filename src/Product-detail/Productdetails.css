@@ -1,0 +1,157 @@
+/* .product-details h2{
+    color:white;
+    padding-left: 840px;
+    padding-top: 20px;
+    font-size: 27px;
+}
+.product-details p{
+    color:white;
+    padding-left: 840px;
+    font-size: 16px;
+}
+.product-details img{
+    height: 560px;
+    width: 880px;
+    padding-left: 300px;
+    padding-top: 0;
+}
+.product-details .ratings{
+    color:white;
+    margin-top: 10px;
+}
+
+
+ */
+.product-images-page{
+    background-color: black;
+    color: white;
+    display: flex;
+    height: 100%;
+}
+.thumbnails img{
+    width: 100px;
+    cursor: pointer;
+    display: block;
+    margin: 40px 30px;
+}
+.single-img img{
+    height: 500px;
+    width: 105%;
+    margin: 40px 30px;
+}
+.product-information{
+    margin: 40px ;
+}
+.price{
+    height: 80px;
+    padding-top: 10px;
+}
+.price h2{
+    padding-top: 0px;
+}
+
+
+.price h3{
+    text-decoration: line-through;
+    font-size: 16px;
+    padding-left: 100px;
+    margin-top: -33px;
+   
+}
+.price-saved h5{
+    font-size: 15px;
+    color: green;
+    /* padding-top: 10px; */
+    padding-left: 15px;
+}
+.price-saved h6{
+    font-size: 14px;
+    color: rgb(149, 147, 147);
+}
+.price-saved{
+    display: flex;
+    gap: 110px;
+}
+.price-saved button{
+    height: 25px;
+    background-color: green;
+    color: white;
+    align-items: center;
+    padding-bottom: 10px;
+}
+.offers{
+    padding: 20px 0px;
+    display: flex;
+}
+ h4{
+    padding-top: 30px;
+}
+.offers .btn2{
+    height: 41px;
+    width: 180px;
+    background-color: black;
+    color: white;
+    border: 1px solid white;
+    margin:  10px 5px;
+    text-align: start;
+    font-size: 13px;
+}
+.add-to-cart{
+    margin-top: 20px;
+    height: 40px;
+    width: 180px;
+    background-color: red;
+    color: white;
+    border: none;
+}
+.reviews{
+    display: flex;
+    padding: 50px 30%;
+    width: 100%;
+    background-color: black;
+}
+.reviews  button{
+    margin-left: 55px;
+    height: 40px;
+    background-color: black;
+    color: white;
+    border: 1px solid black;
+}
+.reviews  button:hover{
+    background-color: red;
+    color: white;
+}
+.specif h6{
+    font-size: 20px;
+    padding-bottom: 5px;
+}
+.specif{
+    background-color: black;
+    color: rgb(196, 194, 194);
+    padding-left: 20px;
+}
+.OverView{
+    background-color: black;
+    color: white;
+    padding-left: 20px;
+}
+.OverView{
+     padding-bottom: 5px;
+}
+.review-box{
+    display: flex;
+    background-color: black;
+    color: white;
+
+}
+.user-icon {
+    font-size: 50px;
+    padding: 20px 10px;
+}
+.user-name{
+    padding: 35px 10px;
+}
+.user-date{
+    color: white;
+    font-size: 15px;
+}
