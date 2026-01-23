@@ -4,7 +4,7 @@ import Navbar from './Header/Navbar'
 // import { MdEmail } from "react-icons/md";    
 // import { BsFillPersonFill } from "react-icons/bs";
 // import Allproducts from './Header/Allproducts';
-import Slider from './Sliders/Slider'; 
+// import Slider from './Sliders/Slider'; 
 import Advantages from './Header/Advantages';
 import Footer from './Footer/Footer';
 import Routing from './Routing/Routing';
@@ -19,7 +19,7 @@ const App = () => {
     <div>
       <Navbar/>
       <ScrollUp/>
-        <Slider/>
+        {/* <Slider/> */}
        <Routing/>
          <Advantages/>
            <Footer/>

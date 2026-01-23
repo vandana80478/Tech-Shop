@@ -1,57 +1,32 @@
 import React, { useState } from 'react';
-import './Signup.css';
+import './Login.css';
 
-const Signup = () => {
-  const [formData, setFormData] = useState({
-    username: '',
-    email: '',
-    password: '',
-    confirmPassword: ''
-  });
-
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
+const Signup = ({ onLogin }) => {
   return (
-    <div className="signup-container">
-      <div className="signup-card">
-        <button className="close-btn">×</button>
-        
-        <h2>Signup</h2>
-        <p className="login-link">
-          Already have an account? <a href="/login">Login</a>
-        </p>
+    <div className="login-overlay">
+      <div className="form2">
+        <h2>SignUp</h2>
 
-        <form>
-          <input 
-            type="text" name="username" placeholder="Username" 
-            onChange={handleChange} 
-          />
-          <input 
-            type="email" name="email" placeholder="Email" 
-            onChange={handleChange} 
-          />
-          <input 
-            type="password" name="password" placeholder="Password" 
-            onChange={handleChange} 
-          />
-          <input 
-            type="password" name="confirmPassword" placeholder="Confirm Password" 
-            onChange={handleChange} 
-          />
-          
-          <button type="submit" className="signup-btn">Signup</button>
-        </form>
-
-        <div className="divider">
-          <span>or login with</span>
+        <div>
+          Already have an account?
+          <span className="account" onClick={onLogin}> Login</span>
         </div>
 
-        <div className="social-buttons">
-          <button className="social-btn fb">Facebook</button>
-          <button className="social-btn google">Google</button>
-          <button className="social-btn twitter">Twitter</button>
+        <div className="inputs">
+          <input type="text" placeholder="Username" /><br />
+          <input type="text" placeholder="Number" /><br />
+          <input type="password" placeholder="Confirm Password" /><br />
+          <button>Signup</button>
+        </div>
+
+        <div className="divider">
+          <span>Login with</span>
+        </div>
+
+        <div className="social-links">
+          <button className="Facebook">Facebook</button>
+          <button className="Google">Google</button>
+          <button className="Twitter">Twitter</button>
         </div>
       </div>
     </div>

@@ -1,35 +1,49 @@
-import React from 'react';
-import './Login.css';
+import React, { useState } from "react";
+import "./Login.css";
+import Signup from "./Signup";
 
-const Login = () => {
+function Login({ onClose }) {
+  const [showSignup, setShowSignup] = useState(false);
+
   return (
-    <div className="login-container">
-      <div className="login-box">
-        <button className="close-icon">✕</button>
-        
-        <header className="login-header">
-          <h1>Login</h1>
-          <p>New to Tech-Shop ? <a href="#signup">Create an account</a></p>
-        </header>
+    <div className="login-overlay">
+      <div className="form">
+        <button className="close-btn" onClick={onClose}>✖</button>
 
-        <form className="login-form">
-          <input type="email" placeholder="Email" className="form-input" />
-          <input type="password" placeholder="Password" className="form-input" />
-          <button type="submit" className="btn-main-login">Login</button>
-        </form>
+        {!showSignup ? (
+          <>
+            <h3>Login</h3>
 
-        <div className="divider">
-          <span>or login with</span>
-        </div>
+            <div>
+              New to Tech-Shop ?
+              <span className="account" onClick={() => setShowSignup(true)}>
+                {" "}Create an account
+              </span>
+            </div>
 
-        <div className="social-login-row">
-          <button className="btn-social fb">Facebook</button>
-          <button className="btn-social gg">Google</button>
-          <button className="btn-social tw">Twitter</button>
-        </div>
+            <div className="inputs">
+              <input type="email" placeholder="Email" /><br />
+              <input type="password" placeholder="Password" /><br />
+              <button>Login</button>
+            </div>
+
+            <div className="divider">
+              <span>Login with</span>
+            </div>
+
+            <div className="social-links">
+              <button className="Facebook">Facebook</button>
+              <button className="Google">Google</button>
+              <button className="Twitter">Twitter</button>
+            </div>
+            
+          </>
+        ) : (
+          <Signup onLogin={() => setShowSignup(false)} />
+        )}
       </div>
     </div>
   );
-};
+}
 
 export default Login;

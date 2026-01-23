@@ -7,13 +7,13 @@ const cartSlice = createSlice({
   initialState: [],
   reducers: {
     addToCart(state, action) {
-      const itemIndex = state.findIndex(
-        item => item.id === action.payload.id
+      const index = state.findIndex(
+        (item) => item.id === action.payload.id
       );
 
-      if (itemIndex >= 0) {
-        if (state[itemIndex].quantity < MAX_QTY) {
-          state[itemIndex].quantity += 1;
+      if (index !== -1) {
+        if (state[index].quantity < MAX_QTY) {
+          state[index].quantity += 1;
         }
       } else {
         state.push({ ...action.payload, quantity: 1 });
@@ -21,30 +21,42 @@ const cartSlice = createSlice({
     },
 
     removeFromCart(state, action) {
-      return state.filter(item => item.id !== action.payload);
+      const index = state.findIndex(
+        (item) => item.id === action.payload
+      );
+      if (index !== -1) state.splice(index, 1);
     },
 
     increment(state, action) {
-      const item = state.find(item => item.id === action.payload);
+      const item = state.find(
+        (item) => item.id === action.payload
+      );
       if (item && item.quantity < MAX_QTY) {
         item.quantity += 1;
       }
     },
 
     decrement(state, action) {
-      const item = state.find(item => item.id === action.payload);
-      if (item) {
-        if (item.quantity > 1) {
-          item.quantity -= 1;
-        } else {
-          return state.filter(i => i.id !== action.payload);
-        }
+      const index = state.findIndex(
+        (item) => item.id === action.payload
+      );
+
+      if (index === -1) return;
+
+      if (state[index].quantity > 1) {
+        state[index].quantity -= 1;
+      } else {
+        state.splice(index, 1);
       }
     },
   },
 });
 
-export const { addToCart, removeFromCart, increment, decrement } =
-  cartSlice.actions;
+export const {
+  addToCart,
+  removeFromCart,
+  increment,
+  decrement,
+} = cartSlice.actions;
 
 export default cartSlice.reducer;

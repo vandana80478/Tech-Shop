@@ -5,26 +5,23 @@ import { GoPerson } from "react-icons/go";
 import { Link, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import productsData from "../Data/data/productsData";
-import Login from "../Forms/Login"
+import Login from "../Forms/Login";
 import "./Navbar.css";
 
 function Navbar() {
   const [open, setOpen] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
+  const [showProfile, setShowProfile] = useState(false);
   const [search, setSearch] = useState("");
 
   const navigate = useNavigate();
 
-  /* GET CART ITEMS FROM REDUX */
- const cartItems = useSelector(
-  (state) => state.cart?.cartItems ?? []
-);
-
-const cartCount = cartItems.reduce(
-  (total, item) => total + item.quantity,
-  0
-);
-
+  /* CART */
+  const cartItems = useSelector((state) => state.cart || []);
+  const cartCount = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
 
   const filteredProducts = productsData.filter((item) =>
     item.title.toLowerCase().includes(search.toLowerCase())
@@ -60,7 +57,7 @@ const cartCount = cartItems.reduce(
                             key={item.id}
                             className="search-item"
                             onClick={() => {
-                              navigate(`/product/${item.id}`);
+                              navigate(`/productdetail/${item.id}`);
                               setSearch("");
                               setOpen(false);
                             }}
@@ -76,51 +73,66 @@ const cartCount = cartItems.reduce(
                 </>
               )}
 
-              <button className="icon-btn" onClick={() => setOpen(!open)}>
+              <button
+                className="icon-btn"
+                onClick={() => setOpen(!open)}
+              >
                 <FaSearch />
                 <span className="icon-label">Search</span>
               </button>
             </div>
 
-            {/* 🛒 CART WITH COUNT */}
+            {/* CART */}
             <div className="nav-icons cart-icon">
               <Link to="/cart" className="icon">
                 <MdOutlineShoppingCart />
-
                 {cartCount > 0 && (
                   <span className="cart-count">{cartCount}</span>
                 )}
-
                 <span className="icon-label">Cart</span>
               </Link>
             </div>
 
             {/* PROFILE */}
-            <div className="nav-icons profile">
+            <div
+              className="nav-icons profile"
+              onMouseEnter={() => setShowProfile(true)}
+              onMouseLeave={() => setShowProfile(false)}
+            >
               <button className="icon-btn">
                 <GoPerson />
               </button>
 
-              <div className="hover-box">
-                <p className="title">Hello</p>
-                <p className="sub">Access account and manage orders</p>
+              {showProfile && (
+                <div className="hover-box">
+                  <p className="title">Hello</p>
+                  <p className="sub">
+                    Access account and manage orders
+                  </p>
 
-                <button
-                  className="login-btn"
-                  onClick={() => setShowLogin(true)}
-                >
-                  Login / Signup
-                </button>
+                  <button
+                    className="login-btn"
+                    onClick={() => {
+                      setShowLogin(true);
+                      setShowProfile(false);
+                    }}
+                  >
+                    Login / Signup
+                  </button>
 
-                <hr />
-                <p className="small-text">Please login</p>
-              </div>
+                  <hr />
+                  <p className="small-text">Please login</p>
+                </div>
+              )}
             </div>
           </div>
         </div>
       </nav>
 
-      {showLogin && <Login onClose={() => setShowLogin(false)} />}
+      {/* LOGIN MODAL */}
+      {showLogin && (
+        <Login onClose={() => setShowLogin(false)} />
+      )}
     </>
   );
 }
