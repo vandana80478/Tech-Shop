@@ -12,13 +12,13 @@
 .cards{
   width: 100%;
 }
-.allproducts h2 {
+.top-product h1 {
   color: #fff;
   text-align: center;
   padding-top: 100px;
   padding-left: 40px;
 }
-.allproducts-btn .btns {
+.product-btn button{
   background-color: #0f0f0f;
   color: #fff;
   margin: 0 70px;
@@ -32,7 +32,7 @@
   border: none;
   margin-bottom: 40px;
 }
-.allproducts-btn button:hover {
+.product-btn button:hover {
   background-color: hwb(0 8% 3%);
 }
 .products-card {
