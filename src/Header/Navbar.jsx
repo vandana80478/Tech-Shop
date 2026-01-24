@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { FaSearch } from "react-icons/fa";
 import { MdOutlineShoppingCart } from "react-icons/md";
 import { GoPerson } from "react-icons/go";
+import { IoClose } from "react-icons/io5";
 import { Link, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import productsData from "../Data/data/productsData";
@@ -23,6 +24,7 @@ function Navbar() {
     0
   );
 
+  /* SEARCH FILTER */
   const filteredProducts = productsData.filter((item) =>
     item.title.toLowerCase().includes(search.toLowerCase())
   );
@@ -41,13 +43,28 @@ function Navbar() {
             <div className="nav-icons search-box">
               {open && (
                 <>
-                  <input
-                    type="text"
-                    className="search-input"
-                    placeholder="Search products..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                  />
+                  <div className="search-input-wrapper">
+                    <input
+                      type="text"
+                      className="search-input"
+                      placeholder="Search products..."
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                      autoFocus
+                    />
+
+                    
+                      <button
+                        className="close-search"
+                        onClick={() => {
+                          setSearch("");
+                          setOpen(false);
+                        }}
+                      >
+                        <IoClose />
+                      </button>
+                  
+                  </div>
 
                   {search && (
                     <div className="search-results">
